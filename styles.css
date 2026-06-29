@@ -1,0 +1,53 @@
+:root{
+  --bg: #f8f9ff;
+  --card: #ffffff;
+  --accent: #ff4d6d;
+  --muted: #6b7280;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(135deg,#fdfbfb 0%,#ebedff 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.container{
+  background:var(--card);
+  padding:3rem 2.5rem;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(16,24,40,0.08);
+  text-align:center;
+  width:min(540px,94vw);
+}
+h1{margin:0 0 1.25rem 0;color:#0f172a}
+.buttons{display:flex;gap:1rem;justify-content:center;margin-top:1rem}
+.btn{
+  padding:0.75rem 1.25rem;
+  border-radius:10rem;
+  border:0;
+  font-size:1.05rem;
+  cursor:pointer;
+  transition:transform 140ms ease, box-shadow 140ms ease;
+  min-width:120px;
+}
+.btn:active{transform:scale(.98)}
+.yes{background:linear-gradient(90deg,#34d399,#06b6d4);color:white;box-shadow:0 8px 18px rgba(6,182,212,0.18)}
+.no{background:#e2e8f0;color:var(--muted);position:relative}
+.response{margin-top:1.5rem;min-height:48px}
+.smile{
+  font-size:2.6rem;
+  display:inline-block;
+  transform:translateY(6px);
+}
+.message{
+  display:block;margin-top:.5rem;font-weight:600;color:#111827
+}
+@media (max-width:420px){
+  .btn{min-width:100px;padding:.6rem .9rem}
+}
+/* playful pointer-avoid for the No button */
+.no.moved{position:absolute;transform:translateX(140px) translateY(-10px);transition:transform 220ms cubic-bezier(.2,.9,.3,1)}
+.no.hidden{opacity:0;pointer-events:none}
